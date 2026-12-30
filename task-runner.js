@@ -694,7 +694,7 @@ function buildEquipPokemonScript({ species, displayName, level, shiny, location,
     };
 
     if (!document.querySelector('.toolbar')) return { ok: false, reason: 'not_in_game' };
-    if (document.querySelector('.sellmon-scrim, .confirm-dialog-card')) return { ok: false, reason: 'busy_dialog' };
+    if (document.querySelector('.sellmon-scrim:not(.msf-scrim), .confirm-dialog-card')) return { ok: false, reason: 'busy_dialog' };
 
     const wasBoxOpen = !!document.querySelector('.box-win');
     const wasDepotOpen = !!document.querySelector('.depot-win');
@@ -854,12 +854,25 @@ function buildEquipPokemonScript({ species, displayName, level, shiny, location,
   })()`;
 }
 
-function buildGoToTaskHuntScript({ trackId, trackLabel, species, displayName } = {}) {
+function buildGoToTaskHuntScript({ trackId, trackLabel, taskId, species, displayName } = {}) {
   const trackLabels = resolveTrackTabAliases(trackId, trackLabel);
+  let resolvedTrackId = normTrackText(trackId);
+  if (!resolvedTrackId) {
+    const labelNorm = normTrackText(trackLabel);
+    if (labelNorm) {
+      for (const [id, aliases] of Object.entries(TRACK_LABEL_ALIASES)) {
+        if (aliases.includes(labelNorm)) {
+          resolvedTrackId = id;
+          break;
+        }
+      }
+    }
+  }
   const cfg = {
-    trackId: String(trackId || ''),
+    trackId: resolvedTrackId,
     trackLabel: String(trackLabel || ''),
     trackLabels,
+    taskId: String(taskId || ''),
     species: String(species || ''),
     displayName: String(displayName || species || ''),
   };
@@ -887,11 +900,11 @@ function buildGoToTaskHuntScript({ trackId, trackLabel, species, displayName } =
       return r.width > 0 && r.height > 0;
     };
 
-    if (!document.querySelector('.toolbar') && !document.querySelector('.task-modal')) {
+    if (!document.querySelector('.toolbar') && !document.querySelector('.tsk-win, .task-modal')) {
       return { ok: false, reason: 'not_in_game' };
     }
 
-    const wasOpen = !!document.querySelector('.task-modal');
+    const wasOpen = !!document.querySelector('.tsk-win, .task-modal');
     let menuOpenedByUs = false;
     const targetTracks = Array.from(new Set(
       (Array.isArray(cfg.trackLabels) ? cfg.trackLabels : [])
@@ -923,8 +936,130 @@ function buildGoToTaskHuntScript({ trackId, trackLabel, species, displayName } =
           tasksBtn.click();
           menuOpenedByUs = false;
         }
-        const modal = await waitFor(() => document.querySelector('.task-modal'), 2500);
+        const modal = await waitFor(() => document.querySelector('.tsk-win, .task-modal'), 2500);
         if (!modal) return { ok: false, reason: 'tasks_open_timeout' };
+      }
+
+      const tskWin = document.querySelector('.tsk-win');
+      if (tskWin) {
+        const layerClose = tskWin.querySelector('.tsk-box[data-layer] .msf-x');
+        if (layerClose) {
+          layerClose.click();
+          await sleep(80);
+        }
+
+        const allTab = await waitFor(() => tskWin.querySelector('.msf-tabs .msf-tab[data-tab="all"]'), 1500);
+        if (allTab && allTab.getAttribute('aria-pressed') !== 'true') {
+          allTab.click();
+          await waitFor(() => tskWin.querySelector('.tsk-ls[data-tab="all"] .tsk-els .tsk-eb'), 1200);
+          await sleep(50);
+        }
+
+        const elBtn = await waitFor(() => {
+          const btns = Array.from(tskWin.querySelectorAll('.tsk-els .tsk-eb'));
+          if (cfg.trackId) {
+            const byId = btns.find((el) => norm(el.getAttribute('data-element') || '') === norm(cfg.trackId));
+            if (byId) return byId;
+          }
+          return btns.find((el) => targetTracks.includes(norm((el.querySelector('b') || el).textContent))) || null;
+        }, 1500);
+        if (!elBtn) return { ok: false, reason: 'track_tab_not_found' };
+
+        if (elBtn.getAttribute('aria-pressed') !== 'true') {
+          elBtn.click();
+          await waitFor(() => elBtn.getAttribute('aria-pressed') === 'true', 1000, 35);
+          await sleep(60);
+        }
+
+        const matchExactNode = (el) => {
+          if (cfg.taskId && el.getAttribute('data-task') === cfg.taskId) return true;
+          const b = el.querySelector('b');
+          const n = normName(b ? b.textContent : el.textContent);
+          return targetNames.includes(n);
+        };
+        const findExactOnPage = () => Array.from(tskWin.querySelectorAll('.tsk-tr .tsk-nd')).find(matchExactNode) || null;
+
+        let node = await waitFor(findExactOnPage, 500);
+        if (!node && tskWin.querySelector('.tsk-ch .msf-pager')) {
+          for (let back = 0; back < 10; back++) {
+            const pagerBtns = tskWin.querySelectorAll('.tsk-ch .msf-pager button');
+            if (pagerBtns.length < 2 || pagerBtns[0].disabled) break;
+            const prevSpan = (tskWin.querySelector('.tsk-ch .msf-pager span') || {}).textContent || '';
+            pagerBtns[0].click();
+            await waitFor(() => {
+              const cur = (tskWin.querySelector('.tsk-ch .msf-pager span') || {}).textContent || '';
+              return cur !== prevSpan;
+            }, 600, 35);
+            await sleep(30);
+          }
+          for (let page = 0; page < 12; page++) {
+            node = findExactOnPage();
+            if (node) break;
+            const pagerBtns = tskWin.querySelectorAll('.tsk-ch .msf-pager button');
+            const nextBtn = pagerBtns.length >= 2 ? pagerBtns[pagerBtns.length - 1] : null;
+            if (!nextBtn || nextBtn.disabled) break;
+            const prevSpan = (tskWin.querySelector('.tsk-ch .msf-pager span') || {}).textContent || '';
+            nextBtn.click();
+            const moved = await waitFor(() => {
+              const cur = (tskWin.querySelector('.tsk-ch .msf-pager span') || {}).textContent || '';
+              return cur !== prevSpan;
+            }, 600, 35);
+            if (!moved) await sleep(80);
+          }
+        }
+        if (!node) {
+          node = tskWin.querySelector('.tsk-tr .tsk-nd.active');
+        }
+        if (!node) return { ok: false, reason: 'task_node_not_found' };
+
+        node.click();
+        await sleep(90);
+
+        const sheet = await waitFor(() => {
+          const fi = tskWin.querySelector('.tsk-fi');
+          if (!fi) return null;
+          const label = normName(fi.getAttribute('aria-label') || '');
+          if (!targetNames.length || !label || targetNames.includes(label) || node.classList.contains('on')) return fi;
+          return null;
+        }, 1400);
+        if (!sheet) return { ok: false, reason: 'task_sheet_not_found' };
+
+        const goRow = await waitFor(() => sheet.querySelector('.tsk-go'), 1200);
+        if (!goRow) return { ok: false, reason: 'goto_button_not_found' };
+
+        const huntBtn = goRow.querySelector('button[data-act="hunt"]');
+        if (huntBtn) {
+          huntBtn.click();
+          await waitFor(() => {
+            const toast = document.querySelector('.tsk-win .tsk-toast');
+            return !document.querySelector('.tsk-win') || (toast && String(toast.textContent || '').trim());
+          }, 2200);
+          const toastEl = document.querySelector('.tsk-win .tsk-toast');
+          const toastText = toastEl ? String(toastEl.textContent || '').trim() : '';
+          if (document.querySelector('.tsk-win') && toastText) {
+            return { ok: false, reason: 'goto_error', message: toastText };
+          }
+          return { ok: true };
+        }
+
+        const hereBtn = goRow.querySelector('button.tsk-hr');
+        if (hereBtn) {
+          return { ok: true, alreadyThere: true };
+        }
+
+        const seeBtn = goRow.querySelector('button[data-act="see"]');
+        if (seeBtn) {
+          return { ok: false, reason: 'task_locked', message: String(seeBtn.textContent || '').trim() };
+        }
+
+        const disabledPrimary = goRow.querySelector('button.msf-btn:disabled:not(.task-card-track):not(.tsk-auto-add)');
+        if (disabledPrimary) {
+          const tip = String(disabledPrimary.getAttribute('data-tip') || disabledPrimary.textContent || '').trim();
+          const isLocked = /nivel|level|elite|\\blv\\b/.test(norm(tip));
+          return { ok: false, reason: isLocked ? 'hunt_locked' : 'no_hunt', message: tip };
+        }
+
+        return { ok: false, reason: 'goto_button_not_found' };
       }
 
       const tab = await waitFor(() => {
@@ -991,9 +1126,14 @@ function buildGoToTaskHuntScript({ trackId, trackLabel, species, displayName } =
         }
       } catch {}
       try {
-        if (!wasOpen && document.querySelector('.task-modal')) {
+        if (!wasOpen && document.querySelector('.tsk-win, .task-modal')) {
           await sleep(80);
-          const closeBtn = document.querySelector('.task-modal .modal-close');
+          const layerClose = document.querySelector('.tsk-win .tsk-box[data-layer] .msf-x');
+          if (layerClose) {
+            layerClose.click();
+            await sleep(60);
+          }
+          const closeBtn = document.querySelector('.tsk-win > .msf-head > .msf-x, .task-modal .modal-close');
           if (closeBtn) closeBtn.click();
         }
       } catch {}

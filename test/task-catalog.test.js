@@ -84,6 +84,11 @@ test('bônus conta somente trilhas de tipo inteiramente concluídas', () => {
 test('buildReadLinkedTasksScript gera JS válido e mergeDomTaskSnapshot mescla corretamente', () => {
   const script = buildReadLinkedTasksScript();
   assert.doesNotThrow(() => new Function(`return (${script});`));
+  assert.match(script, /\.tsk-win/);
+  assert.match(script, /data-tab="all"/);
+  assert.match(script, /data-element/);
+  assert.match(script, /data-task/);
+  assert.match(script, /\.msf-pager/);
   assert.match(script, /task-modal/);
   assert.match(script, /task-node-cell/);
   assert.match(script, /"aliases":\["Fogo","fire"\]/);

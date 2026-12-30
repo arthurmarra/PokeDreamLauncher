@@ -241,10 +241,16 @@ function pickAutoBuyTarget({ slotSettings, bag, money, now = Date.now(), runtime
   return noGoldCandidate;
 }
 
-function buildShopBuyScript({ matchName, matchNames, qty }) {
+function buildShopBuyScript({ itemId, matchName, matchNames, qty }) {
   const candidates = Array.isArray(matchNames) && matchNames.length ? matchNames : [matchName];
   const normalizedNames = [...new Set(candidates.map(normalizeMatchName).filter(Boolean))];
+  let resolvedItemId = typeof itemId === 'string' && itemId.trim() ? itemId.trim() : '';
+  if (!resolvedItemId && normalizedNames.length) {
+    const matched = AUTO_BUY_ITEMS.find((item) => item.matchNames.some((n) => normalizedNames.includes(normalizeMatchName(n))));
+    if (matched) resolvedItemId = matched.id;
+  }
   const target = {
+    itemId: resolvedItemId,
     matchNames: normalizedNames,
     qty: clampInt(qty, 1, AUTO_BUY_MAX_QTY, 1),
     maxQty: AUTO_BUY_MAX_QTY,
@@ -282,14 +288,14 @@ function buildShopBuyScript({ matchName, matchNames, qty }) {
       el.dispatchEvent(new Event('change', { bubbles: true }));
     };
 
-    if (!document.querySelector('.toolbar') && !document.querySelector('.npcshop-win')) {
+    if (!document.querySelector('.toolbar') && !document.querySelector('.mart-win, .npcshop-win')) {
       return { ok: false, reason: 'not_in_game' };
     }
-    if (document.querySelector('.sellmon-scrim, .confirm-dialog-card')) {
+    if (document.querySelector('.sellmon-scrim:not(.msf-scrim), .confirm-dialog-card')) {
       return { ok: false, reason: 'busy_dialog' };
     }
 
-    const wasShopOpen = !!document.querySelector('.npcshop-win');
+    const wasShopOpen = !!document.querySelector('.mart-win, .npcshop-win');
     let menuOpenedByUs = false;
 
     try {
@@ -311,8 +317,124 @@ function buildShopBuyScript({ matchName, matchNames, qty }) {
           menuOpenedByUs = false;
         }
 
-        const opened = await waitFor(() => document.querySelector('.npcshop-win'), 2500);
+        const opened = await waitFor(() => document.querySelector('.mart-win, .npcshop-win'), 2500);
         if (!opened) return { ok: false, reason: 'shop_open_timeout' };
+      }
+
+      const martWin = document.querySelector('.mart-win');
+      if (martWin) {
+        const staleCancel = martWin.querySelector('.mart-box[data-layer="buy"] button[data-act="no"]');
+        if (staleCancel) {
+          staleCancel.click();
+          await sleep(100);
+        }
+
+        const buyTab = await waitFor(
+          () => martWin.querySelector('.msf-tab[data-tab="buy"], [data-tour="shop-tab-buy"]'),
+          1200
+        );
+        if (buyTab && buyTab.getAttribute('aria-selected') !== 'true') {
+          buyTab.click();
+          await waitFor(() => martWin.querySelector('.msf-body[data-view="buy"]'), 1000);
+          await sleep(100);
+        }
+
+        const findCard = () => {
+          const cards = Array.from(martWin.querySelectorAll('.msf-body[data-view="buy"] button.mart-card, button.mart-card'));
+          if (cfg.itemId) {
+            const byId = cards.find((el) => el.getAttribute('data-item') === cfg.itemId);
+            if (byId) return byId;
+          }
+          return cards.find((el) => {
+            const nameEl = el.querySelector('b');
+            return cfg.matchNames.includes(norm(nameEl && nameEl.textContent));
+          }) || null;
+        };
+
+        const card = await waitFor(findCard, 1500);
+        if (!card) return { ok: false, reason: 'item_not_found' };
+
+        const selectedName = norm((card.querySelector('b') || {}).textContent);
+        if (card.getAttribute('aria-pressed') !== 'true') {
+          card.click();
+          await waitFor(() => card.getAttribute('aria-pressed') === 'true', 1000);
+          await sleep(60);
+        }
+
+        const detail = await waitFor(() => martWin.querySelector('.mart-pn.mart-buy'), 1200);
+        if (!detail) return { ok: false, reason: 'detail_not_ready' };
+
+        const input = await waitFor(() => {
+          const detName = norm((detail.querySelector('.mart-he .mart-name') || {}).textContent);
+          if (selectedName && detName && detName !== selectedName && !cfg.matchNames.includes(detName)) return null;
+          return detail.querySelector('.mart-step input[inputmode="numeric"]');
+        }, 1200);
+        if (!input) return { ok: false, reason: 'detail_not_ready' };
+
+        if (input.disabled || detail.querySelector('.mart-hint.bad')) {
+          return { ok: false, reason: 'no_gold' };
+        }
+
+        const readQty = () => {
+          const digits = String(input.value || '').replace(/\\D+/g, '');
+          return digits ? parseInt(digits, 10) : NaN;
+        };
+
+        input.focus();
+        if (input._valueTracker) input._valueTracker.setValue('__shop_reset__');
+        setInputVal(input, String(cfg.qty));
+        await sleep(150);
+        let actualQty = readQty();
+        if (!Number.isFinite(actualQty) || actualQty < 1 || actualQty > cfg.qty) {
+          if (input._valueTracker) input._valueTracker.setValue('__shop_reset_2__');
+          setInputVal(input, String(cfg.qty));
+          await sleep(150);
+          actualQty = readQty();
+        }
+        if (!Number.isFinite(actualQty) || actualQty < 1 || actualQty > cfg.qty) {
+          return { ok: false, reason: 'qty_set_failed', actualQty: input.value };
+        }
+
+        const buyBtn = await waitFor(() => {
+          const btn = detail.querySelector('button[data-act="buy"]');
+          return btn && !btn.disabled ? btn : null;
+        }, 1000);
+        if (!buyBtn) return { ok: false, reason: 'buy_button_disabled' };
+        buyBtn.click();
+
+        const confirmBox = await waitFor(() => martWin.querySelector('.mart-box[data-layer="buy"]'), 2200);
+        if (!confirmBox) return { ok: false, reason: 'confirm_dialog_timeout' };
+
+        const confirmNameEl = confirmBox.querySelector('.mart-confirm .mart-name');
+        const confirmTitle = norm(confirmNameEl && confirmNameEl.textContent);
+        const detNameNorm = norm((detail.querySelector('.mart-he .mart-name') || {}).textContent);
+        const expectedNames = Array.from(new Set([...cfg.matchNames, selectedName, detNameNorm].filter(Boolean)));
+        const isPlainRevive = cfg.itemId === 'revive' || (selectedName === 'revive' && cfg.itemId !== 'duo_revive');
+        const matchesConfirm = expectedNames.some((nm) => confirmTitle.includes(nm))
+          && (!isPlainRevive || (!confirmTitle.includes('revive supreme') && !confirmTitle.includes('duo revive')));
+        if (!matchesConfirm) {
+          const cancelBtn = confirmBox.querySelector('button[data-act="no"]');
+          if (cancelBtn) cancelBtn.click();
+          return { ok: false, reason: 'confirm_item_mismatch', title: confirmNameEl ? confirmNameEl.textContent : '' };
+        }
+
+        const confirmBtn = confirmBox.querySelector('button[data-act="yes"]');
+        if (!confirmBtn) return { ok: false, reason: 'confirm_button_not_found' };
+        await sleep(80);
+        confirmBtn.click();
+
+        const closedConfirm = await waitFor(() => !martWin.querySelector('.mart-box[data-layer="buy"]'), 2500);
+        if (!closedConfirm) return { ok: false, reason: 'confirm_close_timeout' };
+
+        await sleep(250);
+        const toastEl = martWin.querySelector('.mart-toast');
+        const flashText = toastEl ? String(toastEl.textContent || '').trim() : '';
+        return {
+          ok: true,
+          qty: actualQty,
+          flashText,
+          reason: null,
+        };
       }
 
       const buyTab = await waitFor(() => document.querySelector('.npcshop-win [data-tour="shop-tab-buy"]'), 1200);
@@ -418,6 +540,10 @@ function buildShopBuyScript({ matchName, matchNames, qty }) {
       return { ok: false, reason: 'script_error', error: err && err.message ? err.message : String(err) };
     } finally {
       try {
+        const strayMartCancel = document.querySelector('.mart-box[data-layer="buy"] button[data-act="no"]');
+        if (strayMartCancel) strayMartCancel.click();
+      } catch {}
+      try {
         const strayCancel = document.querySelector('.npcshop-confirm-dialog .shop-sell-alt');
         if (strayCancel) strayCancel.click();
       } catch {}
@@ -429,7 +555,7 @@ function buildShopBuyScript({ matchName, matchNames, qty }) {
       try {
         if (!wasShopOpen) {
           await sleep(120);
-          const closeBtn = document.querySelector('.npcshop-win .modal-close');
+          const closeBtn = document.querySelector('.mart-win > .msf-head > button[data-act="close"], .mart-win .msf-head .msf-x:last-of-type, .npcshop-win .modal-close');
           if (closeBtn) closeBtn.click();
         }
       } catch {}

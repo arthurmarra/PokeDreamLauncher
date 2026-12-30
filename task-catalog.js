@@ -329,10 +329,16 @@ function buildReadLinkedTasksScript() {
     };
 
     const trackByLabel = new Map();
+    const trackById = new Map();
+    const defById = new Map();
     for (const t of tracksMeta) {
+      trackById.set(t.id, t);
       for (const alias of (Array.isArray(t.aliases) ? t.aliases : [t.label, t.id])) {
         const key = norm(alias);
         if (key) trackByLabel.set(key, t);
+      }
+      for (const task of t.tasks) {
+        if (task && task.id) defById.set(task.id, task);
       }
     }
     const taskLookup = new Map();
@@ -346,11 +352,11 @@ function buildReadLinkedTasksScript() {
       taskLookup.set(tr.id, m);
     }
 
-    if (!document.querySelector('.toolbar') && !document.querySelector('.task-modal')) {
+    if (!document.querySelector('.toolbar') && !document.querySelector('.tsk-win, .task-modal')) {
       return { ok: false, reason: 'not_in_game' };
     }
 
-    const wasOpen = !!document.querySelector('.task-modal');
+    const wasOpen = !!document.querySelector('.tsk-win, .task-modal');
     let menuOpenedByUs = false;
     const tasks = {};
     let totalRead = 0;
@@ -377,8 +383,122 @@ function buildReadLinkedTasksScript() {
           tasksBtn.click();
           menuOpenedByUs = false;
         }
-        const modal = await waitFor(() => document.querySelector('.task-modal'), 2500);
+        const modal = await waitFor(() => document.querySelector('.tsk-win, .task-modal'), 2500);
         if (!modal) return { ok: false, reason: 'tasks_open_timeout' };
+      }
+
+      const tskWin = document.querySelector('.tsk-win');
+      if (tskWin) {
+        const layerClose = tskWin.querySelector('.tsk-box[data-layer] .msf-x');
+        if (layerClose) {
+          layerClose.click();
+          await sleep(80);
+        }
+
+        const prevTab = tskWin.querySelector('.msf-tabs .msf-tab[aria-pressed="true"]');
+        const allTab = await waitFor(() => tskWin.querySelector('.msf-tabs .msf-tab[data-tab="all"]'), 1500);
+        if (allTab && allTab.getAttribute('aria-pressed') !== 'true') {
+          allTab.click();
+          await waitFor(() => tskWin.querySelector('.tsk-ls[data-tab="all"] .tsk-els .tsk-eb'), 1200);
+          await sleep(50);
+        }
+
+        const elBtns = await waitFor(() => {
+          const list = Array.from(tskWin.querySelectorAll('.tsk-els .tsk-eb'));
+          return list.length > 0 ? list : null;
+        }, 1500);
+        if (!elBtns) return { ok: false, reason: 'tasks_tabs_not_found' };
+
+        const parseActiveProgress = (node, def) => {
+          const aria = String(node.getAttribute('aria-label') || '');
+          const afterColon = aria.includes(':') ? aria.split(':').slice(1).join(':') : '';
+          const ariaMatch = afterColon.match(/([\\d.,]+)/);
+          if (ariaMatch) {
+            const digits = ariaMatch[1].replace(/\\D+/g, '');
+            if (digits) return Math.max(0, parseInt(digits, 10));
+          }
+          const smallEl = node.querySelector('small');
+          const smallText = smallEl ? String(smallEl.textContent || '') : '';
+          if (smallText.includes('/') || /\\b(?:de|of)\\b/i.test(smallText)) {
+            const sm = smallText.match(/([\\d.,]+)/);
+            if (sm) {
+              const digits = sm[1].replace(/\\D+/g, '');
+              if (digits) return Math.max(0, parseInt(digits, 10));
+            }
+          }
+          const pctMatch = smallText.match(/(\\d+)\\s*%/);
+          if (pctMatch && def && def.target > 0) {
+            const pct = Math.max(0, Math.min(100, parseInt(pctMatch[1], 10)));
+            return Math.round((pct / 100) * def.target);
+          }
+          return 0;
+        };
+
+        for (const elBtn of elBtns) {
+          const elKey = elBtn.getAttribute('data-element') || '';
+          const elLabel = norm((elBtn.querySelector('b') || elBtn).textContent);
+          const trackMeta = trackById.get(elKey) || trackByLabel.get(elLabel);
+          if (!trackMeta) continue;
+
+          if (elBtn.getAttribute('aria-pressed') !== 'true') {
+            elBtn.click();
+            await waitFor(() => elBtn.getAttribute('aria-pressed') === 'true', 900, 35);
+            await sleep(50);
+          }
+
+          // Volta para a página 1 se houver paginação
+          for (let back = 0; back < 10; back++) {
+            const pagerBtns = tskWin.querySelectorAll('.tsk-ch .msf-pager button');
+            if (pagerBtns.length < 2 || pagerBtns[0].disabled) break;
+            const prevSpan = (tskWin.querySelector('.tsk-ch .msf-pager span') || {}).textContent || '';
+            pagerBtns[0].click();
+            await waitFor(() => {
+              const cur = (tskWin.querySelector('.tsk-ch .msf-pager span') || {}).textContent || '';
+              return cur !== prevSpan;
+            }, 600, 35);
+            await sleep(30);
+          }
+
+          const lookup = taskLookup.get(trackMeta.id);
+          for (let page = 0; page < 12; page++) {
+            const nodes = tskWin.querySelectorAll('.tsk-tr .tsk-nd');
+            for (const node of nodes) {
+              const taskId = node.getAttribute('data-task') || '';
+              const nameEl = node.querySelector('b');
+              const def = (taskId && defById.get(taskId)) || (lookup && nameEl ? lookup.get(normName(nameEl.textContent)) : null);
+              if (!def) continue;
+
+              totalRead += 1;
+              if (node.classList.contains('completed')) {
+                tasks[def.id] = { id: def.id, progress: def.target, completed: 1 };
+              } else if (node.classList.contains('active')) {
+                const progress = parseActiveProgress(node, def);
+                tasks[def.id] = { id: def.id, progress, completed: 0 };
+              } else {
+                tasks[def.id] = { id: def.id, progress: 0, completed: 0 };
+              }
+            }
+
+            const pagerBtns = tskWin.querySelectorAll('.tsk-ch .msf-pager button');
+            const nextBtn = pagerBtns.length >= 2 ? pagerBtns[pagerBtns.length - 1] : null;
+            if (!nextBtn || nextBtn.disabled) break;
+            const prevSpan = (tskWin.querySelector('.tsk-ch .msf-pager span') || {}).textContent || '';
+            nextBtn.click();
+            const moved = await waitFor(() => {
+              const cur = (tskWin.querySelector('.tsk-ch .msf-pager span') || {}).textContent || '';
+              return cur !== prevSpan;
+            }, 600, 35);
+            if (!moved) await sleep(80);
+          }
+        }
+
+        if (wasOpen && prevTab && prevTab.getAttribute('aria-pressed') !== 'true') {
+          prevTab.click();
+        }
+
+        const nameEl = document.querySelector('.profile-name, .hud-name, .trainer-name');
+        const trainerName = nameEl ? String(nameEl.textContent || '').trim().slice(0, 40) : '';
+        return { ok: true, tasks, totalRead, trainerName: trainerName || null };
       }
 
       const tabs = await waitFor(() => {
@@ -447,7 +567,12 @@ function buildReadLinkedTasksScript() {
       try {
         if (!wasOpen) {
           await sleep(80);
-          const closeBtn = document.querySelector('.task-modal .modal-close');
+          const layerClose = document.querySelector('.tsk-win .tsk-box[data-layer] .msf-x');
+          if (layerClose) {
+            layerClose.click();
+            await sleep(60);
+          }
+          const closeBtn = document.querySelector('.tsk-win > .msf-head > .msf-x, .task-modal .modal-close');
           if (closeBtn) closeBtn.click();
         }
       } catch {}

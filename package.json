@@ -13,14 +13,13 @@
   },
   "author": "",
   "license": "MIT",
-  "dependencies": {
-    "electron-updater": "^6.8.9"
-  },
+  "dependencies": {},
   "devDependencies": {
     "electron": "^44.0.0",
     "electron-builder": "^26.15.3"
   },
   "build": {
+    "publish": null,
     "appId": "com.pokedream.launcher",
     "productName": "Poke Dream Launcher",
     "directories": {

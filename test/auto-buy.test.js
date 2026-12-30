@@ -163,7 +163,15 @@ test('pickAutoBuyTarget handles balls, potions, revives, gold clamping, fallback
 test('buildShopBuyScript produces valid JS with exact-name guards for revive and duo_revive', () => {
   const reviveScript = buildShopBuyScript({ matchName: 'revive', matchNames: ['revive'], qty: 20 });
   assert.doesNotThrow(() => new Function(`return (${reviveScript});`));
+  assert.match(reviveScript, /"itemId":"revive"/);
   assert.match(reviveScript, /"matchNames":\["revive"\]/);
+  assert.match(reviveScript, /\.mart-win/);
+  assert.match(reviveScript, /data-item/);
+  assert.match(reviveScript, /data-act="buy"/);
+  assert.match(reviveScript, /\.mart-box\[data-layer="buy"\]/);
+  assert.match(reviveScript, /data-act="yes"/);
+  assert.match(reviveScript, /_valueTracker/);
+  assert.match(reviveScript, /\.sellmon-scrim:not\(\.msf-scrim\)/);
   assert.match(reviveScript, /detName !== selectedName/);
   assert.match(reviveScript, /confirmTitle\.includes\('revive supreme'\)/);
 
@@ -173,6 +181,7 @@ test('buildShopBuyScript produces valid JS with exact-name guards for revive and
     qty: 99999,
   });
   assert.doesNotThrow(() => new Function(`return (${duoReviveScript});`));
+  assert.match(duoReviveScript, /"itemId":"duo_revive"/);
   assert.match(duoReviveScript, /"matchNames":\["revive supreme","duo revive"\]/);
   assert.match(duoReviveScript, /"qty":50000/);
   assert.match(duoReviveScript, /npcshop-tag/);

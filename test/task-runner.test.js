@@ -355,10 +355,22 @@ test('resolveTrackTabAliases e buildGoToTaskHuntScript suportam PT-BR e EN', () 
   const goScript = buildGoToTaskHuntScript({
     trackId: 'fire',
     trackLabel: 'Fogo',
+    taskId: 'fire_arcanine',
     species: 'Arcanine',
     displayName: 'Arcanine',
   });
   assert.doesNotThrow(() => new Function(`return (${goScript});`));
   assert.match(goScript, /"fogo"/);
   assert.match(goScript, /"fire"/);
+  assert.match(goScript, /"taskId":"fire_arcanine"/);
+  assert.match(goScript, /\.tsk-win/);
+  assert.match(goScript, /data-element/);
+  assert.match(goScript, /data-task/);
+  assert.match(goScript, /\.tsk-fi/);
+  assert.match(goScript, /data-act="hunt"/);
+  assert.match(goScript, /\.tsk-hr/);
+
+  const equipScript = buildEquipPokemonScript({ species: 'Squirtle', displayName: 'Squirtle', level: 27, location: 'party', partyIndex: 0, partySize: 1 });
+  assert.doesNotThrow(() => new Function(`return (${equipScript});`));
+  assert.match(equipScript, /\.sellmon-scrim:not\(\.msf-scrim\)/);
 });

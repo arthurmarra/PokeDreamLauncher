@@ -2733,6 +2733,7 @@ async function stepTaskRunnerForGame(g) {
         buildGoToTaskHuntScript({
           trackId: next.trackId,
           trackLabel: next.trackLabel,
+          taskId: next.task.id,
           species: next.task.species,
           displayName: dispName,
         }),
@@ -2857,6 +2858,7 @@ ipcMain.handle('goToTaskHunt', async (_e, slot, taskId) => {
       buildGoToTaskHuntScript({
         trackId: found.track.id,
         trackLabel: found.track.label,
+        taskId: found.definition.id,
         species: found.definition.species,
         displayName,
       }),
@@ -3032,6 +3034,7 @@ async function executeAutoBuy(g, target, isManual = false) {
   try {
     res = await wc.executeJavaScript(
       buildShopBuyScript({
+        itemId: target.itemId,
         matchName: target.matchName,
         matchNames: target.matchNames || [target.matchName],
         qty: target.effectiveQty,
