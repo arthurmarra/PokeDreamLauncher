@@ -1,0 +1,4433 @@
+{
+  "version": "20260829192538",
+  "combat": {
+    "types": [
+      {
+        "code": "normal",
+        "name_pt": "Normal",
+        "sort_order": 1
+      },
+      {
+        "code": "fire",
+        "name_pt": "Fogo",
+        "sort_order": 2
+      },
+      {
+        "code": "water",
+        "name_pt": "Água",
+        "sort_order": 3
+      },
+      {
+        "code": "electric",
+        "name_pt": "Elétrico",
+        "sort_order": 4
+      },
+      {
+        "code": "grass",
+        "name_pt": "Planta",
+        "sort_order": 5
+      },
+      {
+        "code": "ice",
+        "name_pt": "Gelo",
+        "sort_order": 6
+      },
+      {
+        "code": "fighting",
+        "name_pt": "Lutador",
+        "sort_order": 7
+      },
+      {
+        "code": "poison",
+        "name_pt": "Veneno",
+        "sort_order": 8
+      },
+      {
+        "code": "ground",
+        "name_pt": "Terra",
+        "sort_order": 9
+      },
+      {
+        "code": "flying",
+        "name_pt": "Voador",
+        "sort_order": 10
+      },
+      {
+        "code": "psychic",
+        "name_pt": "Psíquico",
+        "sort_order": 11
+      },
+      {
+        "code": "bug",
+        "name_pt": "Inseto",
+        "sort_order": 12
+      },
+      {
+        "code": "rock",
+        "name_pt": "Pedra",
+        "sort_order": 13
+      },
+      {
+        "code": "ghost",
+        "name_pt": "Fantasma",
+        "sort_order": 14
+      },
+      {
+        "code": "dragon",
+        "name_pt": "Dragão",
+        "sort_order": 15
+      },
+      {
+        "code": "dark",
+        "name_pt": "Sombrio",
+        "sort_order": 16
+      },
+      {
+        "code": "steel",
+        "name_pt": "Aço",
+        "sort_order": 17
+      },
+      {
+        "code": "fairy",
+        "name_pt": "Fada",
+        "sort_order": 18
+      }
+    ],
+    "pokemon": [
+      {
+        "species": "Bulbasaur",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Ivysaur",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Venusaur",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Charmander",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Charmeleon",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Charizard",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Squirtle",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Wartortle",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Blastoise",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Caterpie",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Metapod",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Butterfree",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Weedle",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Kakuna",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Beedrill",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Pidgey",
+        "attack_type_code": "flying"
+      },
+      {
+        "species": "Pidgeotto",
+        "attack_type_code": "flying"
+      },
+      {
+        "species": "Pidgeot",
+        "attack_type_code": "flying"
+      },
+      {
+        "species": "Rattata",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Raticate",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Spearow",
+        "attack_type_code": "flying"
+      },
+      {
+        "species": "Fearow",
+        "attack_type_code": "flying"
+      },
+      {
+        "species": "Ekans",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Arbok",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Pikachu",
+        "attack_type_code": "electric"
+      },
+      {
+        "species": "Raichu",
+        "attack_type_code": "electric"
+      },
+      {
+        "species": "Sandshrew",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "Sandslash",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "NidoranF",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Nidorina",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Nidoqueen",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "NidoranM",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Nidorino",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Nidoking",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Clefairy",
+        "attack_type_code": "fairy"
+      },
+      {
+        "species": "Clefable",
+        "attack_type_code": "fairy"
+      },
+      {
+        "species": "Vulpix",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Ninetales",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Jigglypuff",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Wigglytuff",
+        "attack_type_code": "fairy"
+      },
+      {
+        "species": "Zubat",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Golbat",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Oddish",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Gloom",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Vileplume",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Paras",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Parasect",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Venonat",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Venomoth",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Diglett",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "Dugtrio",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "Meowth",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Persian",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Psyduck",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Golduck",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Mankey",
+        "attack_type_code": "fighting"
+      },
+      {
+        "species": "Primeape",
+        "attack_type_code": "fighting"
+      },
+      {
+        "species": "Growlithe",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Arcanine",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Poliwag",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Poliwhirl",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Poliwrath",
+        "attack_type_code": "fighting"
+      },
+      {
+        "species": "Abra",
+        "attack_type_code": "psychic"
+      },
+      {
+        "species": "Kadabra",
+        "attack_type_code": "psychic"
+      },
+      {
+        "species": "Alakazam",
+        "attack_type_code": "psychic"
+      },
+      {
+        "species": "Machop",
+        "attack_type_code": "fighting"
+      },
+      {
+        "species": "Machoke",
+        "attack_type_code": "fighting"
+      },
+      {
+        "species": "Machamp",
+        "attack_type_code": "fighting"
+      },
+      {
+        "species": "Bellsprout",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Weepinbell",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Victreebel",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Tentacool",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Tentacruel",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Geodude",
+        "attack_type_code": "rock"
+      },
+      {
+        "species": "Graveler",
+        "attack_type_code": "rock"
+      },
+      {
+        "species": "Golem",
+        "attack_type_code": "rock"
+      },
+      {
+        "species": "Ponyta",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Rapidash",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Slowpoke",
+        "attack_type_code": "psychic"
+      },
+      {
+        "species": "Slowbro",
+        "attack_type_code": "psychic"
+      },
+      {
+        "species": "Magnemite",
+        "attack_type_code": "steel"
+      },
+      {
+        "species": "Magneton",
+        "attack_type_code": "steel"
+      },
+      {
+        "species": "Farfetchd",
+        "attack_type_code": "flying"
+      },
+      {
+        "species": "Doduo",
+        "attack_type_code": "flying"
+      },
+      {
+        "species": "Dodrio",
+        "attack_type_code": "flying"
+      },
+      {
+        "species": "Seel",
+        "attack_type_code": "ice"
+      },
+      {
+        "species": "Dewgong",
+        "attack_type_code": "ice"
+      },
+      {
+        "species": "Grimer",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Muk",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Shellder",
+        "attack_type_code": "ice"
+      },
+      {
+        "species": "Cloyster",
+        "attack_type_code": "ice"
+      },
+      {
+        "species": "Gastly",
+        "attack_type_code": "ghost"
+      },
+      {
+        "species": "Haunter",
+        "attack_type_code": "ghost"
+      },
+      {
+        "species": "Gengar",
+        "attack_type_code": "ghost"
+      },
+      {
+        "species": "Onix",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "Drowzee",
+        "attack_type_code": "psychic"
+      },
+      {
+        "species": "Hypno",
+        "attack_type_code": "psychic"
+      },
+      {
+        "species": "Krabby",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Kingler",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Voltorb",
+        "attack_type_code": "electric"
+      },
+      {
+        "species": "Electrode",
+        "attack_type_code": "electric"
+      },
+      {
+        "species": "Exeggcute",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Exeggutor",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Cubone",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "Marowak",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "Hitmonlee",
+        "attack_type_code": "fighting"
+      },
+      {
+        "species": "Hitmonchan",
+        "attack_type_code": "fighting"
+      },
+      {
+        "species": "Lickitung",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Koffing",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Weezing",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Rhyhorn",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "Rhydon",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "Chansey",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Tangela",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Kangaskhan",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Horsea",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Seadra",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Goldeen",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Seaking",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Staryu",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Starmie",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "MrMime",
+        "attack_type_code": "fairy"
+      },
+      {
+        "species": "Scyther",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Jynx",
+        "attack_type_code": "ice"
+      },
+      {
+        "species": "Electabuzz",
+        "attack_type_code": "electric"
+      },
+      {
+        "species": "Magmar",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Pinsir",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Tauros",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Magikarp",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Gyarados",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Lapras",
+        "attack_type_code": "ice"
+      },
+      {
+        "species": "Ditto",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Eevee",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Vaporeon",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Jolteon",
+        "attack_type_code": "electric"
+      },
+      {
+        "species": "Flareon",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Porygon",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Omanyte",
+        "attack_type_code": "rock"
+      },
+      {
+        "species": "Omastar",
+        "attack_type_code": "rock"
+      },
+      {
+        "species": "Kabuto",
+        "attack_type_code": "rock"
+      },
+      {
+        "species": "Kabutops",
+        "attack_type_code": "rock"
+      },
+      {
+        "species": "Aerodactyl",
+        "attack_type_code": "rock"
+      },
+      {
+        "species": "Snorlax",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Dratini",
+        "attack_type_code": "dragon"
+      },
+      {
+        "species": "Dragonair",
+        "attack_type_code": "dragon"
+      },
+      {
+        "species": "Dragonite",
+        "attack_type_code": "dragon"
+      },
+      {
+        "species": "Chikorita",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Bayleef",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Meganium",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Cyndaquil",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Quilava",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Typhlosion",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Totodile",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Croconaw",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Feraligatr",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Sentret",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Furret",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Hoothoot",
+        "attack_type_code": "flying"
+      },
+      {
+        "species": "Noctowl",
+        "attack_type_code": "flying"
+      },
+      {
+        "species": "Ledyba",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Ledian",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Spinarak",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Ariados",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Crobat",
+        "attack_type_code": "poison"
+      },
+      {
+        "species": "Chinchou",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Lanturn",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Pichu",
+        "attack_type_code": "electric"
+      },
+      {
+        "species": "Cleffa",
+        "attack_type_code": "fairy"
+      },
+      {
+        "species": "Igglybuff",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Togepi",
+        "attack_type_code": "fairy"
+      },
+      {
+        "species": "Togetic",
+        "attack_type_code": "flying"
+      },
+      {
+        "species": "Natu",
+        "attack_type_code": "psychic"
+      },
+      {
+        "species": "Xatu",
+        "attack_type_code": "psychic"
+      },
+      {
+        "species": "Mareep",
+        "attack_type_code": "electric"
+      },
+      {
+        "species": "Flaaffy",
+        "attack_type_code": "electric"
+      },
+      {
+        "species": "Ampharos",
+        "attack_type_code": "electric"
+      },
+      {
+        "species": "Bellossom",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Marill",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Azumarill",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Sudowoodo",
+        "attack_type_code": "rock"
+      },
+      {
+        "species": "Politoed",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Hoppip",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Skiploom",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Jumpluff",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Aipom",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Sunkern",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Sunflora",
+        "attack_type_code": "grass"
+      },
+      {
+        "species": "Yanma",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Wooper",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Quagsire",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Espeon",
+        "attack_type_code": "psychic"
+      },
+      {
+        "species": "Umbreon",
+        "attack_type_code": "dark"
+      },
+      {
+        "species": "Murkrow",
+        "attack_type_code": "dark"
+      },
+      {
+        "species": "Slowking",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Misdreavus",
+        "attack_type_code": "ghost"
+      },
+      {
+        "species": "Unown",
+        "attack_type_code": "psychic"
+      },
+      {
+        "species": "Wobbuffet",
+        "attack_type_code": "psychic"
+      },
+      {
+        "species": "Girafarig",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Pineco",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Forretress",
+        "attack_type_code": "steel"
+      },
+      {
+        "species": "Dunsparce",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Gligar",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "Steelix",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "Snubbull",
+        "attack_type_code": "fairy"
+      },
+      {
+        "species": "Granbull",
+        "attack_type_code": "fairy"
+      },
+      {
+        "species": "Qwilfish",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Scizor",
+        "attack_type_code": "steel"
+      },
+      {
+        "species": "Shuckle",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Heracross",
+        "attack_type_code": "bug"
+      },
+      {
+        "species": "Sneasel",
+        "attack_type_code": "dark"
+      },
+      {
+        "species": "Teddiursa",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Ursaring",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Slugma",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Magcargo",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Swinub",
+        "attack_type_code": "ice"
+      },
+      {
+        "species": "Piloswine",
+        "attack_type_code": "ice"
+      },
+      {
+        "species": "Corsola",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Remoraid",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Octillery",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Delibird",
+        "attack_type_code": "ice"
+      },
+      {
+        "species": "Mantine",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Skarmory",
+        "attack_type_code": "flying"
+      },
+      {
+        "species": "Houndour",
+        "attack_type_code": "dark"
+      },
+      {
+        "species": "Houndoom",
+        "attack_type_code": "dark"
+      },
+      {
+        "species": "Kingdra",
+        "attack_type_code": "water"
+      },
+      {
+        "species": "Phanpy",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "Donphan",
+        "attack_type_code": "ground"
+      },
+      {
+        "species": "Porygon2",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Stantler",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Smeargle",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Tyrogue",
+        "attack_type_code": "fighting"
+      },
+      {
+        "species": "Hitmontop",
+        "attack_type_code": "fighting"
+      },
+      {
+        "species": "Smoochum",
+        "attack_type_code": "ice"
+      },
+      {
+        "species": "Elekid",
+        "attack_type_code": "electric"
+      },
+      {
+        "species": "Magby",
+        "attack_type_code": "fire"
+      },
+      {
+        "species": "Miltank",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Blissey",
+        "attack_type_code": "normal"
+      },
+      {
+        "species": "Larvitar",
+        "attack_type_code": "rock"
+      },
+      {
+        "species": "Pupitar",
+        "attack_type_code": "rock"
+      },
+      {
+        "species": "Tyranitar",
+        "attack_type_code": "rock"
+      }
+    ],
+    "species_types": [
+      {
+        "species": "Bulbasaur",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Bulbasaur",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Ivysaur",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Ivysaur",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Venusaur",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Venusaur",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Charmander",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Charmeleon",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Charizard",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Charizard",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Squirtle",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Wartortle",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Blastoise",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Caterpie",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Metapod",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Butterfree",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Butterfree",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Weedle",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Weedle",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Kakuna",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Kakuna",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Beedrill",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Beedrill",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Pidgey",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Pidgey",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Pidgeotto",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Pidgeotto",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Pidgeot",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Pidgeot",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Rattata",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Raticate",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Spearow",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Spearow",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Fearow",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Fearow",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Ekans",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Arbok",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Pikachu",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Raichu",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Sandshrew",
+        "type_code": "ground",
+        "slot": 1
+      },
+      {
+        "species": "Sandslash",
+        "type_code": "ground",
+        "slot": 1
+      },
+      {
+        "species": "NidoranF",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Nidorina",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Nidoqueen",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Nidoqueen",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "NidoranM",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Nidorino",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Nidoking",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Nidoking",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "Clefairy",
+        "type_code": "fairy",
+        "slot": 1
+      },
+      {
+        "species": "Clefable",
+        "type_code": "fairy",
+        "slot": 1
+      },
+      {
+        "species": "Vulpix",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Ninetales",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Jigglypuff",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Jigglypuff",
+        "type_code": "fairy",
+        "slot": 2
+      },
+      {
+        "species": "Wigglytuff",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Wigglytuff",
+        "type_code": "fairy",
+        "slot": 2
+      },
+      {
+        "species": "Zubat",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Zubat",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Golbat",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Golbat",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Oddish",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Oddish",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Gloom",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Gloom",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Vileplume",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Vileplume",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Paras",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Paras",
+        "type_code": "grass",
+        "slot": 2
+      },
+      {
+        "species": "Parasect",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Parasect",
+        "type_code": "grass",
+        "slot": 2
+      },
+      {
+        "species": "Venonat",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Venonat",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Venomoth",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Venomoth",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Diglett",
+        "type_code": "ground",
+        "slot": 1
+      },
+      {
+        "species": "Dugtrio",
+        "type_code": "ground",
+        "slot": 1
+      },
+      {
+        "species": "Meowth",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Persian",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Psyduck",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Golduck",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Mankey",
+        "type_code": "fighting",
+        "slot": 1
+      },
+      {
+        "species": "Primeape",
+        "type_code": "fighting",
+        "slot": 1
+      },
+      {
+        "species": "Growlithe",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Arcanine",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Poliwag",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Poliwhirl",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Poliwrath",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Poliwrath",
+        "type_code": "fighting",
+        "slot": 2
+      },
+      {
+        "species": "Abra",
+        "type_code": "psychic",
+        "slot": 1
+      },
+      {
+        "species": "Kadabra",
+        "type_code": "psychic",
+        "slot": 1
+      },
+      {
+        "species": "Alakazam",
+        "type_code": "psychic",
+        "slot": 1
+      },
+      {
+        "species": "Machop",
+        "type_code": "fighting",
+        "slot": 1
+      },
+      {
+        "species": "Machoke",
+        "type_code": "fighting",
+        "slot": 1
+      },
+      {
+        "species": "Machamp",
+        "type_code": "fighting",
+        "slot": 1
+      },
+      {
+        "species": "Bellsprout",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Bellsprout",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Weepinbell",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Weepinbell",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Victreebel",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Victreebel",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Tentacool",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Tentacool",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Tentacruel",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Tentacruel",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Geodude",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Geodude",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "Graveler",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Graveler",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "Golem",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Golem",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "Ponyta",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Rapidash",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Slowpoke",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Slowpoke",
+        "type_code": "psychic",
+        "slot": 2
+      },
+      {
+        "species": "Slowbro",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Slowbro",
+        "type_code": "psychic",
+        "slot": 2
+      },
+      {
+        "species": "Magnemite",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Magnemite",
+        "type_code": "steel",
+        "slot": 2
+      },
+      {
+        "species": "Magneton",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Magneton",
+        "type_code": "steel",
+        "slot": 2
+      },
+      {
+        "species": "Farfetchd",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Farfetchd",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Doduo",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Doduo",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Dodrio",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Dodrio",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Seel",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Dewgong",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Dewgong",
+        "type_code": "ice",
+        "slot": 2
+      },
+      {
+        "species": "Grimer",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Muk",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Shellder",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Cloyster",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Cloyster",
+        "type_code": "ice",
+        "slot": 2
+      },
+      {
+        "species": "Gastly",
+        "type_code": "ghost",
+        "slot": 1
+      },
+      {
+        "species": "Gastly",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Haunter",
+        "type_code": "ghost",
+        "slot": 1
+      },
+      {
+        "species": "Haunter",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Gengar",
+        "type_code": "ghost",
+        "slot": 1
+      },
+      {
+        "species": "Gengar",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Onix",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Onix",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "Drowzee",
+        "type_code": "psychic",
+        "slot": 1
+      },
+      {
+        "species": "Hypno",
+        "type_code": "psychic",
+        "slot": 1
+      },
+      {
+        "species": "Krabby",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Kingler",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Voltorb",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Electrode",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Exeggcute",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Exeggcute",
+        "type_code": "psychic",
+        "slot": 2
+      },
+      {
+        "species": "Exeggutor",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Exeggutor",
+        "type_code": "psychic",
+        "slot": 2
+      },
+      {
+        "species": "Cubone",
+        "type_code": "ground",
+        "slot": 1
+      },
+      {
+        "species": "Marowak",
+        "type_code": "ground",
+        "slot": 1
+      },
+      {
+        "species": "Hitmonlee",
+        "type_code": "fighting",
+        "slot": 1
+      },
+      {
+        "species": "Hitmonchan",
+        "type_code": "fighting",
+        "slot": 1
+      },
+      {
+        "species": "Lickitung",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Koffing",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Weezing",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Rhyhorn",
+        "type_code": "ground",
+        "slot": 1
+      },
+      {
+        "species": "Rhyhorn",
+        "type_code": "rock",
+        "slot": 2
+      },
+      {
+        "species": "Rhydon",
+        "type_code": "ground",
+        "slot": 1
+      },
+      {
+        "species": "Rhydon",
+        "type_code": "rock",
+        "slot": 2
+      },
+      {
+        "species": "Chansey",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Tangela",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Kangaskhan",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Horsea",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Seadra",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Goldeen",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Seaking",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Staryu",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Starmie",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Starmie",
+        "type_code": "psychic",
+        "slot": 2
+      },
+      {
+        "species": "MrMime",
+        "type_code": "psychic",
+        "slot": 1
+      },
+      {
+        "species": "MrMime",
+        "type_code": "fairy",
+        "slot": 2
+      },
+      {
+        "species": "Scyther",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Scyther",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Jynx",
+        "type_code": "ice",
+        "slot": 1
+      },
+      {
+        "species": "Jynx",
+        "type_code": "psychic",
+        "slot": 2
+      },
+      {
+        "species": "Electabuzz",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Magmar",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Pinsir",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Tauros",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Magikarp",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Gyarados",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Gyarados",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Lapras",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Lapras",
+        "type_code": "ice",
+        "slot": 2
+      },
+      {
+        "species": "Ditto",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Eevee",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Vaporeon",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Jolteon",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Flareon",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Porygon",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Omanyte",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Omanyte",
+        "type_code": "water",
+        "slot": 2
+      },
+      {
+        "species": "Omastar",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Omastar",
+        "type_code": "water",
+        "slot": 2
+      },
+      {
+        "species": "Kabuto",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Kabuto",
+        "type_code": "water",
+        "slot": 2
+      },
+      {
+        "species": "Kabutops",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Kabutops",
+        "type_code": "water",
+        "slot": 2
+      },
+      {
+        "species": "Aerodactyl",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Aerodactyl",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Snorlax",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Dratini",
+        "type_code": "dragon",
+        "slot": 1
+      },
+      {
+        "species": "Dragonair",
+        "type_code": "dragon",
+        "slot": 1
+      },
+      {
+        "species": "Dragonite",
+        "type_code": "dragon",
+        "slot": 1
+      },
+      {
+        "species": "Dragonite",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Chikorita",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Bayleef",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Meganium",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Cyndaquil",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Quilava",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Typhlosion",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Totodile",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Croconaw",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Feraligatr",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Sentret",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Furret",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Hoothoot",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Hoothoot",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Noctowl",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Noctowl",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Ledyba",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Ledyba",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Ledian",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Ledian",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Spinarak",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Spinarak",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Ariados",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Ariados",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Crobat",
+        "type_code": "poison",
+        "slot": 1
+      },
+      {
+        "species": "Crobat",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Chinchou",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Chinchou",
+        "type_code": "electric",
+        "slot": 2
+      },
+      {
+        "species": "Lanturn",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Lanturn",
+        "type_code": "electric",
+        "slot": 2
+      },
+      {
+        "species": "Pichu",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Cleffa",
+        "type_code": "fairy",
+        "slot": 1
+      },
+      {
+        "species": "Igglybuff",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Igglybuff",
+        "type_code": "fairy",
+        "slot": 2
+      },
+      {
+        "species": "Togepi",
+        "type_code": "fairy",
+        "slot": 1
+      },
+      {
+        "species": "Togetic",
+        "type_code": "fairy",
+        "slot": 1
+      },
+      {
+        "species": "Togetic",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Natu",
+        "type_code": "psychic",
+        "slot": 1
+      },
+      {
+        "species": "Natu",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Xatu",
+        "type_code": "psychic",
+        "slot": 1
+      },
+      {
+        "species": "Xatu",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Mareep",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Flaaffy",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Ampharos",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Bellossom",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Marill",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Marill",
+        "type_code": "fairy",
+        "slot": 2
+      },
+      {
+        "species": "Azumarill",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Azumarill",
+        "type_code": "fairy",
+        "slot": 2
+      },
+      {
+        "species": "Sudowoodo",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Politoed",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Hoppip",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Hoppip",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Skiploom",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Skiploom",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Jumpluff",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Jumpluff",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Aipom",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Sunkern",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Sunflora",
+        "type_code": "grass",
+        "slot": 1
+      },
+      {
+        "species": "Yanma",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Yanma",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Wooper",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Wooper",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "Quagsire",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Quagsire",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "Espeon",
+        "type_code": "psychic",
+        "slot": 1
+      },
+      {
+        "species": "Umbreon",
+        "type_code": "dark",
+        "slot": 1
+      },
+      {
+        "species": "Murkrow",
+        "type_code": "dark",
+        "slot": 1
+      },
+      {
+        "species": "Murkrow",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Slowking",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Slowking",
+        "type_code": "psychic",
+        "slot": 2
+      },
+      {
+        "species": "Misdreavus",
+        "type_code": "ghost",
+        "slot": 1
+      },
+      {
+        "species": "Unown",
+        "type_code": "psychic",
+        "slot": 1
+      },
+      {
+        "species": "Wobbuffet",
+        "type_code": "psychic",
+        "slot": 1
+      },
+      {
+        "species": "Girafarig",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Girafarig",
+        "type_code": "psychic",
+        "slot": 2
+      },
+      {
+        "species": "Pineco",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Forretress",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Forretress",
+        "type_code": "steel",
+        "slot": 2
+      },
+      {
+        "species": "Dunsparce",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Gligar",
+        "type_code": "ground",
+        "slot": 1
+      },
+      {
+        "species": "Gligar",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Steelix",
+        "type_code": "steel",
+        "slot": 1
+      },
+      {
+        "species": "Steelix",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "Snubbull",
+        "type_code": "fairy",
+        "slot": 1
+      },
+      {
+        "species": "Granbull",
+        "type_code": "fairy",
+        "slot": 1
+      },
+      {
+        "species": "Qwilfish",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Qwilfish",
+        "type_code": "poison",
+        "slot": 2
+      },
+      {
+        "species": "Scizor",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Scizor",
+        "type_code": "steel",
+        "slot": 2
+      },
+      {
+        "species": "Shuckle",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Shuckle",
+        "type_code": "rock",
+        "slot": 2
+      },
+      {
+        "species": "Heracross",
+        "type_code": "bug",
+        "slot": 1
+      },
+      {
+        "species": "Heracross",
+        "type_code": "fighting",
+        "slot": 2
+      },
+      {
+        "species": "Sneasel",
+        "type_code": "dark",
+        "slot": 1
+      },
+      {
+        "species": "Sneasel",
+        "type_code": "ice",
+        "slot": 2
+      },
+      {
+        "species": "Teddiursa",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Ursaring",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Slugma",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Magcargo",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Magcargo",
+        "type_code": "rock",
+        "slot": 2
+      },
+      {
+        "species": "Swinub",
+        "type_code": "ice",
+        "slot": 1
+      },
+      {
+        "species": "Swinub",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "Piloswine",
+        "type_code": "ice",
+        "slot": 1
+      },
+      {
+        "species": "Piloswine",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "Corsola",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Corsola",
+        "type_code": "rock",
+        "slot": 2
+      },
+      {
+        "species": "Remoraid",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Octillery",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Delibird",
+        "type_code": "ice",
+        "slot": 1
+      },
+      {
+        "species": "Delibird",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Mantine",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Mantine",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Skarmory",
+        "type_code": "steel",
+        "slot": 1
+      },
+      {
+        "species": "Skarmory",
+        "type_code": "flying",
+        "slot": 2
+      },
+      {
+        "species": "Houndour",
+        "type_code": "dark",
+        "slot": 1
+      },
+      {
+        "species": "Houndour",
+        "type_code": "fire",
+        "slot": 2
+      },
+      {
+        "species": "Houndoom",
+        "type_code": "dark",
+        "slot": 1
+      },
+      {
+        "species": "Houndoom",
+        "type_code": "fire",
+        "slot": 2
+      },
+      {
+        "species": "Kingdra",
+        "type_code": "water",
+        "slot": 1
+      },
+      {
+        "species": "Kingdra",
+        "type_code": "dragon",
+        "slot": 2
+      },
+      {
+        "species": "Phanpy",
+        "type_code": "ground",
+        "slot": 1
+      },
+      {
+        "species": "Donphan",
+        "type_code": "ground",
+        "slot": 1
+      },
+      {
+        "species": "Porygon2",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Stantler",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Smeargle",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Tyrogue",
+        "type_code": "fighting",
+        "slot": 1
+      },
+      {
+        "species": "Hitmontop",
+        "type_code": "fighting",
+        "slot": 1
+      },
+      {
+        "species": "Smoochum",
+        "type_code": "ice",
+        "slot": 1
+      },
+      {
+        "species": "Smoochum",
+        "type_code": "psychic",
+        "slot": 2
+      },
+      {
+        "species": "Elekid",
+        "type_code": "electric",
+        "slot": 1
+      },
+      {
+        "species": "Magby",
+        "type_code": "fire",
+        "slot": 1
+      },
+      {
+        "species": "Miltank",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Blissey",
+        "type_code": "normal",
+        "slot": 1
+      },
+      {
+        "species": "Larvitar",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Larvitar",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "Pupitar",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Pupitar",
+        "type_code": "ground",
+        "slot": 2
+      },
+      {
+        "species": "Tyranitar",
+        "type_code": "rock",
+        "slot": 1
+      },
+      {
+        "species": "Tyranitar",
+        "type_code": "dark",
+        "slot": 2
+      }
+    ],
+    "matchups": [
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "fire",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "water",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "grass",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "fighting",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "poison",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "ground",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "flying",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "bug",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "rock",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "ghost",
+        "relation": "immune"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "dragon",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "dark",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "steel",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "normal",
+        "defense_type_code": "fairy",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "fire",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "water",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "grass",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "ice",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "fighting",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "poison",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "ground",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "flying",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "bug",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "rock",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "ghost",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "dragon",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "dark",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "steel",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fire",
+        "defense_type_code": "fairy",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "fire",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "water",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "grass",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "fighting",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "poison",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "ground",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "flying",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "bug",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "rock",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "ghost",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "dragon",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "dark",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "steel",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "water",
+        "defense_type_code": "fairy",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "fire",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "water",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "electric",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "grass",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "fighting",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "poison",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "ground",
+        "relation": "immune"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "flying",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "bug",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "rock",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "ghost",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "dragon",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "dark",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "steel",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "electric",
+        "defense_type_code": "fairy",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "fire",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "water",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "grass",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "fighting",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "poison",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "ground",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "flying",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "bug",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "rock",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "ghost",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "dragon",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "dark",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "steel",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "grass",
+        "defense_type_code": "fairy",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "fire",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "water",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "grass",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "ice",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "fighting",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "poison",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "ground",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "flying",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "bug",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "rock",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "ghost",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "dragon",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "dark",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "steel",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "ice",
+        "defense_type_code": "fairy",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "normal",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "fire",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "water",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "grass",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "ice",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "fighting",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "poison",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "ground",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "flying",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "psychic",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "bug",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "rock",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "ghost",
+        "relation": "immune"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "dragon",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "dark",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "steel",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fighting",
+        "defense_type_code": "fairy",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "fire",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "water",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "grass",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "fighting",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "poison",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "ground",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "flying",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "bug",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "rock",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "ghost",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "dragon",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "dark",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "steel",
+        "relation": "immune"
+      },
+      {
+        "attack_type_code": "poison",
+        "defense_type_code": "fairy",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "fire",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "water",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "electric",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "grass",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "fighting",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "poison",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "ground",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "flying",
+        "relation": "immune"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "bug",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "rock",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "ghost",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "dragon",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "dark",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "steel",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "ground",
+        "defense_type_code": "fairy",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "fire",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "water",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "electric",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "grass",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "fighting",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "poison",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "ground",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "flying",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "bug",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "rock",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "ghost",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "dragon",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "dark",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "steel",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "flying",
+        "defense_type_code": "fairy",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "fire",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "water",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "grass",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "fighting",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "poison",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "ground",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "flying",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "psychic",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "bug",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "rock",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "ghost",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "dragon",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "dark",
+        "relation": "immune"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "steel",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "psychic",
+        "defense_type_code": "fairy",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "fire",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "water",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "grass",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "fighting",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "poison",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "ground",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "flying",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "psychic",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "bug",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "rock",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "ghost",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "dragon",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "dark",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "steel",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "bug",
+        "defense_type_code": "fairy",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "fire",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "water",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "grass",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "ice",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "fighting",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "poison",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "ground",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "flying",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "bug",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "rock",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "ghost",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "dragon",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "dark",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "steel",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "rock",
+        "defense_type_code": "fairy",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "normal",
+        "relation": "immune"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "fire",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "water",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "grass",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "fighting",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "poison",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "ground",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "flying",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "psychic",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "bug",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "rock",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "ghost",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "dragon",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "dark",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "steel",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "ghost",
+        "defense_type_code": "fairy",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "fire",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "water",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "grass",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "fighting",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "poison",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "ground",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "flying",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "bug",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "rock",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "ghost",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "dragon",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "dark",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "steel",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "dragon",
+        "defense_type_code": "fairy",
+        "relation": "immune"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "fire",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "water",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "grass",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "fighting",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "poison",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "ground",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "flying",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "psychic",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "bug",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "rock",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "ghost",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "dragon",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "dark",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "steel",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "dark",
+        "defense_type_code": "fairy",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "fire",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "water",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "electric",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "grass",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "ice",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "fighting",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "poison",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "ground",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "flying",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "bug",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "rock",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "ghost",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "dragon",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "dark",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "steel",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "steel",
+        "defense_type_code": "fairy",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "normal",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "fire",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "water",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "electric",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "grass",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "ice",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "fighting",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "poison",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "ground",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "flying",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "psychic",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "bug",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "rock",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "ghost",
+        "relation": "neutral"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "dragon",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "dark",
+        "relation": "super_effective"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "steel",
+        "relation": "resisted"
+      },
+      {
+        "attack_type_code": "fairy",
+        "defense_type_code": "fairy",
+        "relation": "neutral"
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "poke-dream-launcher",
+  "version": "2.0.25",
+  "description": "Navegador multitela (Electron) para PokeDream e outros sites — até 4 abas com 4 sessões",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check game-preload.js && node --check xp-panel-preload.js && node --check world-frame.js && node --check loot-sources.js && node --check mastery-catalog.js && node --check pokemon-hub.js && node --check pokemon-effectiveness.js && node --check rare-items.js && node --check discord-notifications.js && node --check discord-relay.js && node --check task-catalog.js && node --check task-runner.js && node --check market-analyzer.js && node --check kill-watch.js && node --check auto-buy.js && node --check shiny-auto-click.js && node --check site-tabs.js && node --check xp-rate.js && node --check hunt-performance.js && node --check launcher-access.js && node --check community.js",
+    "test": "node --test test/community.test.js test/diagnostics.test.js test/discord-notifications.test.js test/discord-relay.test.js test/hunt-metrics.test.js test/hunt-hub.test.js test/hunt-performance.test.js test/kill-watch.test.js test/auto-buy.test.js test/shiny-auto-click.test.js test/loot-sources.test.js test/mastery-catalog.test.js test/bag-mastery.test.js test/pokemon-effectiveness.test.js test/pokemon-hub.test.js test/rare-items.test.js test/site-tabs.test.js test/task-catalog.test.js test/task-runner.test.js test/market-analyzer.test.js test/ui-contract.test.js test/world-frame.test.js test/xp-rate.test.js test/launcher-version.test.js",
+    "dist": "electron-builder --win nsis --publish never",
+    "release": "electron-builder --win nsis --publish always",
+    "dist:linux": "electron-builder --linux AppImage --publish never"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "electron-updater": "^6.8.9"
+  },
+  "devDependencies": {
+    "electron": "^44.0.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.pokedream.launcher",
+    "productName": "Poke Dream Launcher",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "kill-watch.js",
+      "auto-buy.js",
+      "shiny-auto-click.js",
+      "site-tabs.js",
+      "community.js",
+      "hunt-metrics.js",
+      "hunt-performance.js",
+      "world-frame.js",
+      "xp-rate.js",
+      "loot-sources.js",
+      "task-catalog.js",
+      "task-runner.js",
+      "market-analyzer.js",
+      "pokemon-hub.js",
+      "pokemon-effectiveness.js",
+      "rare-items.js",
+      "discord-notifications.js",
+      "discord-relay.js",
+      "preload.js",
+      "game-preload.js",
+      "xp-panel-preload.js",
+      "app.html",
+      "config.html",
+      "xp-panel.html",
+      "assets/app-icon.png",
+      "sounds/**",
+      "launcher-access.js",
+      "mastery-catalog.js",
+      "assets/mastery-requirements.json",
+      "assets/pokemon-combat.json",
+      "assets/market-catalog.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/app-icon.ico",
+      "artifactName": "Poke-Dream-Launcher-Windows-${arch}.${ext}"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/app-icon.png",
+      "category": "Utility",
+      "artifactName": "Poke-Dream-Launcher-Linux-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Poke Dream Launcher"
+    }
+  }
+}
