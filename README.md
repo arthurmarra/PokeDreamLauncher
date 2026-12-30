@@ -1,7 +1,5 @@
 # PokeDream Launcher
 
-Uso pessoal e entre amigos.
-
 ## Baixar e instalar (Windows)
 
 1. Baixe o instalador na aba **[Releases](https://github.com/arthurmarra/PokeDreamLauncher/releases)** ou diretamente aqui:
